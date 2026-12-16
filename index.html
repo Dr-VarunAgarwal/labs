@@ -108,12 +108,13 @@ document.title = STUDIO + " — healthcare AI, built by a urologist";
 
 // status: live | building | prototype | concept
 const PROJECTS = [
+  {name:"Chirurgiae", status:"concept", text:"An all-in-one surgical logbook and operating-room workflow helper: operative notes, incisions and steps, mastery tracking per procedure, skills to watch for, medicolegal and essential documentation. Local, privacy-first, with images in the logbook and old-case lookup (\"what did I do in my last prostate case?\")."},
+  {name:"tryp", status:"building", text:"A privacy-first harm-reduction companion for safer substance use: offline interaction checks, trip rescue and an encrypted on-device vault. Educational only, no tracking.", link:"tryp/", cta:"See the landing page →"},
+  {name:"Newsmap", status:"building", text:"A news app I made that maps stories rather than listing them: clusters coverage across outlets, shows who owns what, and keeps a story's history.", link:"https://mynews.vdatabase.workers.dev/", cta:"Open the app →"},
   {name:"MyLife", status:"building", text:"A personal Android app for plans, habits, journaling prompts and memory, built around how a resident actually lives. In daily testing on my own phone."},
   {name:"RelievU", status:"prototype", text:"Urology follow-up tracking for patients after procedures. Tracking only, synthetic data, no licences or backend yet."},
   {name:"Lab-to-Life Ledger", status:"live", text:"Fifty-one medical discoveries, from lab bench to bedside, told as short stories.", link:"https://varunagarwal.com/lab2life/", cta:"Open →"},
-  {name:"Urology digest", status:"building", text:"A daily literature digest for urology, delivered as an EPUB to an e-ink reader."},
-  {name:"Houses", status:"concept", text:"A feed-less social network of curated personal pages built from simple building blocks. Concept stage."},
-  {name:"Next: clinical tools", status:"concept", text:"Placeholder for the healthcare products I plan to build here. Add real entries as they start."}
+  {name:"Houses", status:"concept", text:"A feed-less social network of curated personal pages built from simple building blocks. Concept stage."}
 ];
 const L = {live:"Live", building:"In development", prototype:"Prototype", concept:"Concept"};
 document.getElementById("grid").innerHTML = PROJECTS.map(p => `

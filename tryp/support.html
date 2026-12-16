@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07060d" />
+    <title>Support, Corrections &amp; Crisis Directory — tryp</title>
+    <meta
+      name="description"
+      content="tryp App Support: report clinical/translation corrections, responsible security disclosure, recovery key FAQ, and free global crisis &amp; support helplines."
+    />
+    <link rel="icon" type="image/svg+xml" href="./blotter-icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand" aria-label="tryp home">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#13092b" stroke="rgba(255,255,255,0.22)" />
+            <circle cx="20" cy="20" r="11" fill="none" stroke="#e879f9" stroke-width="2" />
+            <circle cx="20" cy="20" r="6" fill="none" stroke="#22d3ee" stroke-width="2" />
+            <circle cx="20" cy="20" r="2.5" fill="#fbbf24" />
+          </svg>
+          <span>tryp</span>
+          <span class="brand-badge">v0.9.0</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./sources.html">Evidence &amp; Sources</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms &amp; Legal</a></li>
+            <li><a href="./support.html" aria-current="page">Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="section">
+      <article class="prose-container prose-article">
+        <p class="eyebrow">App Support · Corrections · Security</p>
+        <h1>Support &amp; Safety Resources</h1>
+        <p class="lead">
+          Need to report a clinical correction, translation issue, emergency number update, or
+          security vulnerability? We review every safety report against primary sources.
+        </p>
+
+        <section id="crisis" class="callout callout-rose" aria-labelledby="crisis-heading">
+          <h2 id="crisis-heading" style="margin-top: 0; border-top: none; padding-top: 0; font-size: 1.25rem">
+            Immediate Medical or Crisis Help
+          </h2>
+          <p style="color: #ffe4e6; margin-bottom: 0.75rem">
+            tryp cannot dispatch ambulances or provide live medical triage. If someone is in
+            physical danger, call your local emergency number immediately:
+          </p>
+          <ul style="color: #ffe4e6; margin-bottom: 0">
+            <li><strong>Global GSM / Europe / India:</strong> <code>112</code> (India Ambulance: <code>108</code> · De-addiction Helpline: <code>14446</code> · Tele-MANAS: <code>14416</code>)</li>
+            <li><strong>United States / Canada:</strong> <code>911</code> · US SAMHSA: <code>1-800-662-4357</code> · Canada NORS: <code>1-888-688-6677</code></li>
+            <li><strong>United Kingdom:</strong> <code>999</code> / <code>111</code> · FRANK: <code>0300 123 6600</code></li>
+            <li><strong>Australia / New Zealand:</strong> <code>000</code> / <code>111</code> · AU: <code>1800 250 015</code> · NZ: <code>0800 787 797</code></li>
+            <li><strong>Worldwide Confidential Support:</strong> <a href="https://findahelpline.com/" target="_blank" rel="noreferrer">findahelpline.com</a> (175+ countries) · <a href="https://firesideproject.org/" target="_blank" rel="noreferrer">Fireside Project</a> (US Psychedelic Peer Support: <code>623-473-7433</code>)</li>
+          </ul>
+        </section>
+
+        <h2>1. Report a Clinical, Legal, or Translation Correction</h2>
+        <p>
+          Spotted an outdated emergency number, a missing drug interaction, or a phrasing error in
+          one of our 10 languages? Please include the <strong>entry name</strong>,
+          <strong>bundle version</strong> (shown in <em>Aura → Rescue &amp; Verify</em>), and a
+          <strong>primary source link or DOI</strong>:
+        </p>
+        <ul>
+          <li><strong>GitHub Issues:</strong> <a href="https://github.com/Dr-VarunAgarwal/tryp/issues" target="_blank" rel="noreferrer">github.com/Dr-VarunAgarwal/tryp/issues</a></li>
+          <li><strong>Email Support:</strong> [Insert <code>support@yourdomain</code> before public store submission]</li>
+        </ul>
+
+        <h2 id="security">2. Responsible Security &amp; Cryptography Disclosure</h2>
+        <p>
+          If you discover a vulnerability in our AES-256-GCM vault encryption, BIP-39 key
+          derivation, Ed25519 bundle verifier, Android/iOS hardware security bridge, or Cloudflare
+          Workers zero-knowledge relay, please report it privately before public disclosure:
+        </p>
+        <ul>
+          <li><strong>Security Contact:</strong> [Insert <code>security@yourdomain</code> or enable GitHub Private Vulnerability Reporting]</li>
+          <li>Never include real personal health records or real 12-word recovery phrases in bug reports.</li>
+        </ul>
+
+        <h2>3. Frequently Asked Questions</h2>
+        <div class="card" style="margin-top: 1rem">
+          <h3>I lost my 12-word Recovery Key or triggered Panic Wipe. Can you restore my vault?</h3>
+          <p style="margin-bottom: 0; color: var(--text-muted)">
+            No. Because tryp is zero-knowledge, your 12-word BIP-39 key never leaves your device.
+            Without your 12 words (and either an encrypted <code>.tryp</code> file or Cloud Rescue
+            copy if Local Only wipe was used), neither we nor anyone else can decrypt your vault.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top: 1rem">
+          <h3>Why are Dose Log, Trip Planner, and Journal locked in the Web PWA?</h3>
+          <p style="margin-bottom: 0; color: var(--text-muted)">
+            Web browser storage lacks hardware Keychain/KeyStore protection and screen-capture
+            shields. To protect your privacy, the web PWA stays strictly Knowledge &amp; Rescue Only,
+            while personal encrypted logs live exclusively in our native iOS and Android apps.
+          </p>
+        </div>
+
+        <div class="card" style="margin-top: 1rem">
+          <h3>Will Trip Rescue, Interaction Check, or Lab Alerts ever require a subscription?</h3>
+          <p style="margin-bottom: 0; color: var(--text-muted)">
+            Never. All core harm-reduction and life-safety tools are free and ad-free forever.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong style="color: #ffffff">tryp</strong>
+          <p style="margin: 0.5rem 0 0">Zero-knowledge, local-first harm reduction.</p>
+        </div>
+        <div>
+          <strong style="color: #ffffff">Legal</strong>
+          <ul class="footer-list">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="./sources.html">Evidence &amp; Sources</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #ffffff">Help</strong>
+          <ul class="footer-list">
+            <li><a href="./support.html">Support &amp; Corrections</a></li>
+            <li><a href="./index.html">Back to Overview</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
