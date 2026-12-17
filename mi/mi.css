@@ -1,0 +1,91 @@
+/* Microinteraction studies. Original implementations of the 14 patterns catalogued at microinteractions.dev
+   (Juan Di Nella, MIT). Behaviour and timings follow that catalogue; code is written for this site. */
+:root{--mi-ease:cubic-bezier(.2,.7,.2,1);--mi-accent:var(--teal-d,#4b7275);--mi-line:var(--line,#e5e8e6);--mi-card:var(--card,#fff);--mi-ink:var(--ink,#26333a);--mi-muted:var(--muted,#6f7d83)}
+@media(prefers-color-scheme:dark){:root{--mi-accent:var(--teal,#7fb0b3)}}
+@media(prefers-reduced-motion:reduce){[data-mi] *,[data-mi]{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.mi-btn{font:600 15px Inter,system-ui,sans-serif;border:1px solid var(--mi-accent);background:var(--mi-accent);color:#fff;border-radius:999px;padding:11px 20px;cursor:pointer}
+.mi-btn:focus-visible,.mi-tab:focus-visible,.mi-sel button:focus-visible{outline:2px solid var(--mi-ink);outline-offset:2px}
+/* 1 text swap */
+.mi-swap{display:inline-grid}
+.mi-swap>span{grid-area:1/1;text-align:center;transition:opacity 220ms var(--mi-ease),transform 220ms var(--mi-ease)}
+.mi-swap>span+span{opacity:0;transform:translateY(60%)}
+.mi-swap.on>span:first-child{opacity:0;transform:translateY(-60%)}
+.mi-swap.on>span+span{opacity:1;transform:none}
+/* 2 hold confirm */
+.mi-hold{position:relative;overflow:hidden;background:transparent;color:var(--mi-ink);border-color:var(--mi-line);touch-action:none;user-select:none}
+.mi-hold i{position:absolute;inset:0;background:#bb504b;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease-out}
+.mi-hold.holding i{transform:scaleX(1);transition:transform 1200ms linear}
+.mi-hold span{position:relative}.mi-hold.holding,.mi-hold.done{color:#fff}.mi-hold.done i{transform:scaleX(1);transition:none}
+/* 3 chevron morph */
+.mi-chev{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--mi-accent);text-decoration:none}
+.mi-chev svg{width:22px;height:14px;overflow:visible;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mi-chev .sh{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset 190ms var(--mi-ease)}
+.mi-chev .hd{transition:transform 190ms var(--mi-ease)}
+.mi-chev:hover .sh,.mi-chev:focus-visible .sh{stroke-dashoffset:0}.mi-chev:hover .hd,.mi-chev:focus-visible .hd{transform:translateX(7px)}
+.mi-chev:hover,.mi-chev:focus-visible{text-decoration:none}
+/* 4 plucked underline */
+.mi-pluck{position:relative;display:inline-block;padding-bottom:7px;color:inherit;text-decoration:none}
+.mi-pluck svg{position:absolute;left:0;bottom:0;width:100%;height:8px;overflow:visible;pointer-events:none}
+.mi-pluck path{stroke:currentColor;stroke-width:1.6;fill:none}
+/* 5 tab indicator */
+.mi-tabs{position:relative;display:inline-flex;gap:4px;border-bottom:1px solid var(--mi-line);max-width:100%;overflow-x:auto}
+.mi-tab{font:500 15px Inter,system-ui,sans-serif;background:none;border:0;color:var(--mi-muted);padding:10px 14px;cursor:pointer;white-space:nowrap}
+.mi-tab[aria-selected=true]{color:var(--mi-ink)}
+.mi-ind{position:absolute;left:0;bottom:-1px;height:2px;width:1px;background:var(--mi-accent);transform-origin:left;transition:transform 250ms var(--mi-ease),width 250ms var(--mi-ease)}
+/* 6 worm dots */
+.mi-worm .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;border:1px solid var(--mi-line)}
+.mi-worm .slides::-webkit-scrollbar{display:none}
+.mi-worm .slide{flex:0 0 100%;scroll-snap-align:center;padding:26px 20px;background:var(--mi-card);min-height:96px}
+.mi-worm .slide b{display:block;color:var(--mi-ink);font-family:Fraunces,serif;font-size:18px}
+.mi-worm .dots{position:relative;display:flex;gap:10px;justify-content:center;margin:14px auto 0;width:max-content;padding:6px;touch-action:none;cursor:grab}
+.mi-worm .dots i{width:9px;height:9px;border-radius:50%;background:var(--mi-line)}
+.mi-worm .worm{position:absolute;top:6px;height:9px;border-radius:5px;background:var(--mi-accent);transition:left 220ms var(--mi-ease),right 130ms var(--mi-ease)}
+/* 7 tick rail */
+.mi-rail{display:flex;gap:18px;align-items:center}
+.mi-rail .ticks{display:flex;flex-direction:column;gap:5px;align-items:flex-end;padding:8px 4px;cursor:crosshair;touch-action:none}
+.mi-rail .ticks i{height:2px;width:12px;background:var(--mi-muted);border-radius:1px;transform-origin:right;transition:transform 160ms var(--mi-ease),background 160ms}
+.mi-rail .preview{min-height:3.2em}.mi-rail .preview b{display:block;color:var(--mi-ink);font-family:Fraunces,serif}
+/* 8 gooey radio */
+.mi-goo{position:relative;display:inline-flex;padding:4px;border:1px solid var(--mi-line);border-radius:999px;background:var(--mi-card)}
+.mi-goo .pool{position:absolute;inset:0;filter:url(#mi-goo);pointer-events:none}
+.mi-goo .blob{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--mi-accent);transition:transform 340ms var(--mi-ease),width 340ms var(--mi-ease)}
+.mi-goo label{position:relative;padding:8px 16px;cursor:pointer;color:var(--mi-muted);transition:color 200ms}
+.mi-goo input{position:absolute;opacity:0;pointer-events:none}.mi-goo label.sel{color:#fff}
+.mi-goo:focus-within{outline:2px solid var(--mi-ink);outline-offset:2px}
+/* 9 aligned select */
+.mi-sel{position:relative;width:210px;height:42px}
+.mi-sel>button{width:100%;height:42px;text-align:left;font:500 15px Inter,system-ui,sans-serif;padding:0 14px;border:1px solid var(--mi-line);border-radius:10px;background:var(--mi-card);color:var(--mi-ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.mi-sel ul{position:absolute;left:0;right:0;margin:0;padding:0;list-style:none;background:var(--mi-card);border:1px solid var(--mi-line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:5;opacity:0;pointer-events:none;transition:opacity 70ms linear;overflow:hidden}
+.mi-sel.open ul{opacity:1;pointer-events:auto}
+.mi-sel li{height:42px;padding:0 14px;display:flex;align-items:center;cursor:pointer;color:var(--mi-ink)}
+.mi-sel li.act,.mi-sel li:hover{background:color-mix(in srgb,var(--mi-accent) 16%,transparent)}
+/* 10 edge-aware tooltip */
+.mi-range{position:relative;width:min(100%,360px);padding-top:34px}
+.mi-range input{width:100%;margin:0;accent-color:var(--mi-accent)}
+.mi-range output{position:absolute;top:0;left:0;padding:3px 9px;border-radius:7px;background:var(--mi-ink);color:var(--bg,#fff);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+/* 11 faq panel */
+.mi-faq{position:relative;max-width:560px}
+.mi-faq .panel{position:absolute;left:0;right:0;top:0;height:52px;border-radius:12px;background:color-mix(in srgb,var(--mi-accent) 13%,transparent);transition:transform 300ms var(--mi-ease),height 300ms var(--mi-ease)}
+.mi-faq .q{position:relative;display:block;width:100%;height:52px;text-align:left;background:none;border:0;padding:0 16px;font:600 15px Inter,system-ui,sans-serif;color:var(--mi-ink);cursor:pointer}
+.mi-faq .a{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms var(--mi-ease)}
+.mi-faq .a>div{overflow:hidden}.mi-faq .a p{margin:0;padding:0 16px 14px;font-size:15px}
+.mi-faq .item.open .a{grid-template-rows:1fr}
+/* 12 drag select */
+.mi-dsel table{border-collapse:collapse;width:100%;max-width:520px;font-size:14px}
+.mi-dsel td,.mi-dsel th{padding:9px 10px;border-bottom:1px solid var(--mi-line);text-align:left}
+.mi-dsel td.cb{width:42px;touch-action:none;cursor:pointer;text-align:center}
+.mi-dsel input{pointer-events:none;accent-color:var(--mi-accent);width:16px;height:16px}
+.mi-dsel tr.sel{background:color-mix(in srgb,var(--mi-accent) 14%,transparent);transition:background 120ms}
+/* 13 resize handle */
+.mi-split{display:flex;height:150px;border:1px solid var(--mi-line);border-radius:12px;overflow:hidden;background:var(--mi-card);max-width:560px}
+.mi-split .pane{padding:14px;overflow:hidden;font-size:14px}.mi-split .a{flex:0 0 50%;min-width:90px}.mi-split .b{flex:1;min-width:90px}
+.mi-split .div{position:relative;flex:0 0 11px;cursor:col-resize;touch-action:none;background:linear-gradient(var(--mi-line),var(--mi-line)) center/1px 100% no-repeat}
+.mi-split .grip{position:absolute;left:2px;width:7px;height:30px;border-radius:4px;background:var(--mi-accent);top:0;opacity:0;transform:translateY(-50%);transition:opacity 140ms}
+.mi-split .div:hover .grip,.mi-split .div.drag .grip,.mi-split .div:focus-visible .grip{opacity:1}
+.mi-split .div:focus-visible{outline:2px solid var(--mi-ink)}
+/* 14 drag reorder */
+.mi-list{list-style:none;margin:0;padding:0;max-width:420px;position:relative}
+.mi-list li{display:flex;align-items:center;gap:12px;height:46px;margin-bottom:6px;padding:0 14px;border:1px solid var(--mi-line);border-radius:10px;background:var(--mi-card);color:var(--mi-ink);cursor:grab;touch-action:none;user-select:none;transition:transform 250ms var(--mi-ease)}
+.mi-list li:focus-visible{outline:2px solid var(--mi-ink)}
+.mi-list li.drag{transition:none;z-index:3;box-shadow:0 10px 24px rgba(0,0,0,.2);cursor:grabbing}
+.mi-list li span{color:var(--mi-muted);font-size:13px;width:18px}

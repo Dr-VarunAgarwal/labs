@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaction lab · Kasturi Studios</title>
+<meta name="description" content="Fourteen small interface details, built from scratch and used across the labs site.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../mi/mi.css">
+<style>
+@font-face{font-family:Fraunces;font-weight:500;font-display:swap;src:url(../fonts/fraunces-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(../fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{--teal:#5c8a8d;--teal-d:#4b7275;--ink:#26333a;--text:#3a464c;--muted:#66747a;--line:#e5e8e6;--bg:#fbfbf9;--card:#fff;--tint:#f1f5f4}
+@media(prefers-color-scheme:dark){:root{--ink:#eef2f1;--text:#c9d3d5;--muted:#8fa0a5;--line:#2f3d43;--bg:#161e22;--card:#1d282d;--teal:#7fb0b3;--tint:#1a2a2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--teal-d)}@media(prefers-color-scheme:dark){a{color:var(--teal)}}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 64px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--ink);font-weight:600;margin:0;line-height:1.2}
+header{padding:36px 0 18px}.back{font-size:15px;font-weight:600;text-decoration:none}
+h1{font-size:clamp(30px,5vw,44px);margin:18px 0 12px}header p{max-width:38em;margin:0;font-size:17px}
+.group{margin-top:44px}.group>h2{font-size:13px;font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.demo h3{font:600 18px Fraunces,serif;color:var(--ink);margin:0 0 2px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.demo h3 small{font:500 12px Inter,sans-serif;color:var(--muted);letter-spacing:.04em}
+.demo>p{margin:2px 0 16px;font-size:14.5px;color:var(--muted)}
+.stage{min-height:56px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.stage.col{align-items:stretch;flex-direction:column;align-items:flex-start}
+.out{font-size:13px;color:var(--muted);margin-top:10px;min-height:1.4em}
+footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.mi-hold{min-width:210px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="../" data-mi="pluck">← Kasturi Studios</a>
+  <h1>Interaction lab</h1>
+  <p>Fourteen small interface details, written from scratch and tested on this page. The demo content is made up from the world I build in: cases, steps, procedures. Everything works with a mouse, touch or keyboard, and respects reduced motion.</p>
+</header>
+
+<div class="group"><h2>Actions</h2>
+  <div class="demo"><h3>Text swap button <small>220 ms</small></h3><p>The label changes but the button never changes width, so nothing around it shifts.</p>
+    <div class="stage"><button class="mi-btn" data-mi="text-swap" data-a="Save case" data-b="Saved to this device ✓"></button></div></div>
+  <div class="demo"><h3>Hold to confirm <small>1,200 ms</small></h3><p>For things you can't undo. Press and hold; let go early and it cancels. Space or Enter works too.</p>
+    <div class="stage"><button class="mi-btn" data-mi="hold-confirm" data-label="Hold to delete case" data-done="Deleted (demo)" id="hold"></button></div></div>
+</div>
+
+<div class="group"><h2>Navigation</h2>
+  <div class="demo"><h3>Chevron morph <small>190 ms</small></h3><p>A chevron stretches into an arrow when you point at it.</p>
+    <div class="stage"><a href="#" data-mi="chevron">Open the case</a><a href="#" data-mi="chevron">See mastery</a></div></div>
+  <div class="demo"><h3>Plucked underline <small>400–1200 ms</small></h3><p>Hover a link and its underline vibrates like a string. Longer links ring for longer.</p>
+    <div class="stage"><a href="#" data-mi="pluck">Records</a><a href="#" data-mi="pluck">Operative notes</a><a href="#" data-mi="pluck">Medicolegal and essential documentation</a></div></div>
+  <div class="demo"><h3>Tab indicator <small>250 ms</small></h3><p>The underline slides to the chosen tab while the labels stay still. Arrow keys move between tabs.</p>
+    <div class="stage col"><div data-mi="tabs" id="tabs"><button>Cases</button><button>Mastery</button><button>Records</button><button>Insights</button></div><div class="out" id="tabs-out">Cases</div></div></div>
+  <div class="demo"><h3>Worm dots <small>80–360 ms</small></h3><p>Drag your finger across the dots to scrub through the slides; the indicator stretches like a worm.</p>
+    <div class="stage col" style="max-width:420px"><div data-mi="worm" style="width:100%"><div class="slides"><div class="slide"><b>1 · Log</b>Procedure, role, steps, in seconds.</div><div class="slide"><b>2 · Master</b>See your share of steps done yourself grow.</div><div class="slide"><b>3 · Look back</b>"What did I do in my last PCNL?"</div><div class="slide"><b>4 · Document</b>Essential records in one place.</div><div class="slide"><b>5 · Keep it private</b>On your device, locked.</div></div></div></div></div>
+  <div class="demo"><h3>Tick rail <small>120–200 ms</small></h3><p>Move along the ticks: they swell around the pointer and a preview names the section beneath it. Up and down arrows when focused.</p>
+    <div class="stage"><div class="mi-rail" data-mi="rail" data-sections='[["Positioning","Patient, table, lithotomy, padding."],["Access","Ureteric access or percutaneous puncture."],["Working","The core of the procedure."],["Closure","Drains, stent, wound."],["Notes","Operative note and follow-up plan."]]'></div></div></div>
+</div>
+
+<div class="group"><h2>Toggles and choices</h2>
+  <div class="demo"><h3>Gooey radio group <small>340 ms</small></h3><p>The selection pours from one option into the next.</p>
+    <div class="stage col"><div data-mi="goo" data-options="Observed,Assisted,Performed" data-name="role" id="goo"></div><div class="out" id="goo-out">Observed</div></div></div>
+  <div class="demo"><h3>Aligned select <small>70 ms</small></h3><p>The list opens with the current choice sitting exactly over the button, so your eye doesn't move.</p>
+    <div class="stage col"><div data-mi="select" data-options="PCNL,TURP,RIRS,DJS stent,Cystoscopy" id="sel"></div><div class="out" id="sel-out" style="margin-top:6px">PCNL</div></div></div>
+</div>
+
+<div class="group"><h2>Values</h2>
+  <div class="demo"><h3>Edge-aware tooltip <small>instant</small></h3><p>The value label follows the thumb but stays inside the track, even at the extremes.</p>
+    <div class="stage"><div class="mi-range" data-mi="range" data-label="Steps done yourself" data-value="0" data-suffix="%"></div></div></div>
+</div>
+
+<div class="group"><h2>Disclosure</h2>
+  <div class="demo"><h3>FAQ panel <small>140–300 ms</small></h3><p>One highlight slides to the open question and resizes to fit its answer.</p>
+    <div class="stage"><div data-mi="faq" style="width:100%">
+      <div class="item"><button class="q">Where is my data stored?</button><div class="a"><div><p>On your device. Nothing leaves it unless you turn on encrypted backup.</p></div></div></div>
+      <div class="item"><button class="q">Does it need internet?</button><div class="a"><div><p>No. Logging, search and scanning work offline, including in airplane mode.</p></div></div></div>
+      <div class="item"><button class="q">Is it finished?</button><div class="a"><div><p>No. The logbook core is being built now; diagrams, checklists and records come later.</p></div></div></div>
+    </div></div></div>
+</div>
+
+<div class="group"><h2>Direct manipulation</h2>
+  <div class="demo"><h3>Drag to select <small>90–160 ms</small></h3><p>Press on a checkbox and drag down the column to check a run of rows. Start on a checked row to clear a run. These cases are made up.</p>
+    <div class="stage"><div class="mi-dsel" data-mi="drag-select" style="width:100%"><table><thead><tr><th></th><th>Procedure</th><th>Role</th></tr></thead><tbody>
+      <tr><td class="cb"><input type="checkbox" tabindex="-1"></td><td>PCNL</td><td>Assisted</td></tr>
+      <tr><td class="cb"><input type="checkbox" tabindex="-1"></td><td>TURP</td><td>Performed</td></tr>
+      <tr><td class="cb"><input type="checkbox" tabindex="-1"></td><td>RIRS</td><td>Observed</td></tr>
+      <tr><td class="cb"><input type="checkbox" tabindex="-1"></td><td>DJS stent</td><td>Performed</td></tr>
+      <tr><td class="cb"><input type="checkbox" tabindex="-1"></td><td>Cystoscopy</td><td>Performed</td></tr>
+    </tbody></table></div></div></div>
+  <div class="demo"><h3>Resize handle <small>100–240 ms</small></h3><p>The grip only appears where your pointer meets the divider. Drag it, or focus it and use the left and right arrows.</p>
+    <div class="stage"><div class="mi-split" data-mi="resize" style="width:100%"><div class="pane a"><b>Operative note</b><br>Draft your note here.</div><div class="div"><span class="grip"></span></div><div class="pane b"><b>Reference</b><br>Steps, instruments, pitfalls.</div></div></div></div>
+  <div class="demo"><h3>Drag to reorder <small>250 ms</small></h3><p>A gap opens where the item will land. From the keyboard, focus an item and press Shift with the up or down arrow.</p>
+    <div class="stage"><ul data-mi="reorder" style="width:100%"><li>Position and drape</li><li>Gain access</li><li>Dilate the tract</li><li>Work the stone</li><li>Place nephrostomy and close</li></ul></div></div>
+</div>
+
+<footer>These are my own implementations of the fourteen patterns catalogued at <a href="https://microinteractions.dev/">microinteractions.dev</a> by Juan Di Nella (open source, MIT licence). Made-up demo data only.</footer>
+</div>
+<script src="../mi/mi.js"></script>
+<script>
+document.getElementById("tabs").addEventListener("mi:tab",e=>document.getElementById("tabs-out").textContent="Showing: "+e.detail.value);
+document.getElementById("goo").addEventListener("mi:change",e=>document.getElementById("goo-out").textContent=e.detail);
+document.getElementById("sel").addEventListener("mi:change",e=>document.getElementById("sel-out").textContent=e.detail);
+</script>
+</body>
+</html>

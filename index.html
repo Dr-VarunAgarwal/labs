@@ -16,6 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="mi/mi.css">
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -105,6 +106,7 @@ section>h2{font-size:28px;margin-bottom:8px}
 .principles .ico{width:34px;height:34px;border-radius:10px;background:var(--card);display:grid;place-items:center;margin-bottom:12px;color:var(--teal-d)}
 @media(prefers-color-scheme:dark){.principles .ico{color:var(--teal)}}
 
+nav .links a:hover{text-decoration:none}.filters{margin:6px 0 4px}.group.hide,.feature.hide,.card.hide{display:none}.card .go{display:inline-flex;align-self:flex-start}.lab-link{font-weight:600}.copy-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .who{display:grid;gap:12px;font-size:17px;max-width:40em}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .note{font-size:13px;color:var(--muted);margin-top:16px}
@@ -115,7 +117,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="wrap">
   <nav>
     <a class="logo" href="#"><img src="favicon.svg" alt=""><span data-studio>Kasturi Studios</span></a>
-    <div class="links"><a href="#projects">Projects</a><a href="#how">How I build</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div class="links"><a data-mi="pluck" href="#projects">Projects</a><a data-mi="pluck" href="#how">How I build</a><a data-mi="pluck" href="interactions/">Interaction lab</a><a data-mi="pluck" href="#about">About</a><a data-mi="pluck" href="#contact">Contact</a></div>
   </nav>
 
   <header class="hero">
@@ -129,6 +131,8 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="projects">
     <h2>Projects</h2>
     <p class="lede">A mix of working tools and early prototypes. Status is stated plainly on each card.</p>
+
+    <div class="filters"><div data-mi="tabs" id="filter" aria-label="Filter projects by status"><button data-value="all">All</button><button data-value="live">Live</button><button data-value="building">In development</button><button data-value="prototype">Prototype</button><button data-value="concept">Concept</button></div></div>
 
     <article class="feature" id="featured" aria-labelledby="feat-name"></article>
 
@@ -161,6 +165,12 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     </div>
   </section>
 
+  <section id="interaction-lab">
+    <h2>Interaction lab</h2>
+    <p class="lede">Small interface details I'm studying while building: text swaps, hold-to-confirm, sliding tabs, drag-to-reorder and more. The status filter, the nav links and the email button on this page already use some of them.</p>
+    <a class="lab-link" data-mi="chevron" href="interactions/">Open the interaction lab</a>
+  </section>
+
   <section id="about">
     <h2>About</h2>
     <div class="who">
@@ -172,7 +182,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="contact">
     <h2>Contact</h2>
     <p class="lede">Building something in healthcare AI, or hiring for it? Want to try Chirurgiae early? I'd like to hear about it.</p>
-    <a class="btn primary" href="mailto:contact@varunagarwal.com">contact@varunagarwal.com</a>
+    <div class="copy-row"><a class="btn primary" href="mailto:contact@varunagarwal.com">contact@varunagarwal.com</a><button type="button" class="mi-btn" id="copy" data-mi="text-swap" data-a="Copy address" data-b="Copied ✓"></button></div>
     <p class="note">Prototypes shown here use synthetic data only. Nothing on this page involves real patient information.</p>
   </section>
 
@@ -188,14 +198,14 @@ document.title = STUDIO + " — healthcare AI, built by a urologist";
 // ---- The featured project (the big card at the top of Projects) ----
 const FEATURED = {
   name: "Chirurgiae",
-  status: "concept",
+  status: "building",
   kicker: "Main project · for surgeons",
-  pitch: "An all-in-one surgical logbook and operating-room workflow helper, built around how surgeons actually work.",
+  pitch: "A local, privacy-first surgical logbook and operating-room helper that belongs to the surgeon, not the hospital.",
   points: [
-    "Operative notes, incisions and steps for every case, with images in the logbook.",
-    "Mastery tracking per procedure, plus the skills to watch for as you progress.",
-    "Medicolegal and essential documentation kept in one place.",
-    "Local and privacy-first by design."
+    "Log a case in seconds: procedure, role, steps and who did each, learning notes and follow-ups. Scan a patient label to fill it in; the camera frames are never stored.",
+    "Mastery per procedure: how often you've done it, how your share of steps done yourself grows, and skills to watch for at your level.",
+    "Search your own record, with progress against training targets. Later: diagram sketches, instrument and pre-op checklists, medicolegal and essential documentation.",
+    "Private by design: works offline on Android and iPhone, locked behind your fingerprint, Face ID or PIN, with optional end-to-end encrypted backup."
   ],
   quote: "“What did I do in my last prostate case?”",
   quoteNote: "Old-case lookup: your own cases become a reference you can search.",
@@ -214,7 +224,7 @@ const GROUPS = [
 const PROJECTS = [
   {name:"RelievU", group:"clinical", status:"prototype", text:"Urology follow-up tracking for patients after procedures. Tracking only, synthetic data, no licences or backend yet."},
   {name:"tryp", group:"public", status:"building", text:"A privacy-first harm-reduction companion for safer substance use: offline interaction checks, trip rescue and an encrypted on-device vault. Educational only, no tracking.", link:"tryp/", cta:"See the landing page →"},
-  {name:"Newsmap", group:"public", status:"building", text:"A news app I made that maps stories rather than listing them: clusters coverage across outlets, shows who owns what, and keeps a story's history.", link:"https://mynews.vdatabase.workers.dev/", cta:"Open the app →"},
+  {name:"MyNews", group:"public", status:"building", text:"A news app I made that maps stories rather than listing them: clusters coverage across outlets, shows who owns what, and keeps a story's history.", link:"https://mynews.vdatabase.workers.dev/", cta:"Open the app →"},
   {name:"Lab-to-Life Ledger", group:"public", status:"live", text:"Fifty-one medical discoveries, from lab bench to bedside, told as short stories.", link:"https://varunagarwal.com/lab2life/", cta:"Open →"},
   {name:"MyLife", group:"personal", status:"building", text:"A personal Android app for plans, habits, journaling prompts and memory, built around how a resident actually lives. In daily testing on my own phone."},
   {name:"Houses", group:"personal", status:"concept", text:"A feed-less social network of curated personal pages built from simple building blocks. Concept stage."}
@@ -240,14 +250,23 @@ document.getElementById("featured").innerHTML = `
   </div>`;
 
 const card = p => `
-  <div class="card${p.link ? " has-link" : ""}"><span class="tag ${p.status}">${L[p.status]}</span>
+  <div class="card${p.link ? " has-link" : ""}" data-status="${p.status}"><span class="tag ${p.status}">${L[p.status]}</span>
   <h4>${esc(p.name)}</h4><p>${esc(p.text)}</p>
-  ${p.link ? `<a class="go" href="${p.link}">${esc(p.cta || "Open →")}</a>` : ""}</div>`;
+  ${p.link ? `<a class="go" data-mi="chevron" href="${p.link}">${esc((p.cta || "Open").replace(/ ?→$/, ""))}</a>` : ""}</div>`;
 
 document.getElementById("groups").innerHTML = GROUPS.map(g => {
   const items = PROJECTS.filter(p => p.group === g.id);
-  return items.length ? `<div class="group"><h3 class="gh">${esc(g.title)}</h3><div class="grid">${items.map(card).join("")}</div></div>` : "";
+  return items.length ? `<div class="group" data-group><h3 class="gh">${esc(g.title)}</h3><div class="grid">${items.map(card).join("")}</div></div>` : "";
 }).join("");
+
+// status filter (tab indicator pattern from mi/mi.js)
+document.getElementById("filter").addEventListener("mi:tab", e => {
+  const v = e.detail.value;
+  document.getElementById("featured").classList.toggle("hide", v !== "all" && v !== FEATURED.status);
+  document.querySelectorAll("#groups .card").forEach(c => c.classList.toggle("hide", v !== "all" && c.dataset.status !== v));
+  document.querySelectorAll("#groups [data-group]").forEach(g => g.classList.toggle("hide", !g.querySelector(".card:not(.hide)")));
+});
+document.getElementById("copy").addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText("contact@varunagarwal.com").catch(() => {}); });
 
 // status counts under the hero
 const all = [FEATURED, ...PROJECTS];
@@ -258,6 +277,7 @@ document.getElementById("pulse").innerHTML = Object.keys(L)
     return `<li><span class="dot ${s}" aria-hidden="true"></span><b>${n}</b> ${word}</li>`;
   }).join("");
 </script>
+<script src="mi/mi.js"></script>
 <noscript>
   <div class="wrap"><p class="note">Turn on JavaScript to see the project cards, or write to contact@varunagarwal.com.</p></div>
 </noscript>
