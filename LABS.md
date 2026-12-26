@@ -1,12 +1,12 @@
 # labs.varunagarwal.com — Front Door
 
-Updated 2026-12-26. Single owner of current Labs showcase state (see `../BUILD.md`).
+Updated 2026-12-27. Single owner of current Labs showcase state (see `../BUILD.md`).
 
 ## 1. Where we are
 - **State:** Static showcase site (`noindex` + `robots.txt` Disallow active for now)
 - **Branch / Remote:** `main` (`github.com/Dr-VarunAgarwal/labs`)
-- **MyNews pages:** `mynews/` is written on branch `mynews-site`, not pushed yet. Search engines may index `/mynews/` only; the rest stays closed
-- **Next:** Publish `mynews/` (see `../newsmap/docs/BETA_LAUNCH_RUNBOOK.md`, step 1). Finalize project cards (`Chirurgiae`, `tryp`, `Newsmap`) and remove `noindex` / `robots.txt` Disallow when ready to go public
+- **MyNews pages:** `mynews/` is live at https://labs.varunagarwal.com/mynews/ since 2026-12-27. Search engines may index `/mynews/` only; the rest stays closed
+- **Next:** Finalize project cards (`Chirurgiae`, `tryp`, `Newsmap`) and remove `noindex` / `robots.txt` Disallow when ready to go public
 
 ## 2. Left half-done
 Nothing recorded.
