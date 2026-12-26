@@ -2,6 +2,7 @@
 
 ## Now
 <!-- BUILD:NOW:START -->
+- [ ] Publish `mynews/` after Varun reads the privacy policy and terms
 - [ ] Review project blurbs and statuses (`Chirurgiae`, `tryp`, `Newsmap`)
 - [ ] Remove `noindex` meta tag and `robots.txt` Disallow when ready to link in public bios
 <!-- BUILD:NOW:END -->

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MyNews">
+  <rect width="512" height="512" rx="112" fill="#0f1216"/>
+  <path d="M132 352V158l124 132 124-132v194" fill="none" stroke="#f4f1ea" stroke-width="54" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="150" y="396" width="64" height="22" rx="11" fill="#2b7fd4"/>
+  <rect x="224" y="396" width="64" height="22" rx="11" fill="#e08a1e"/>
+  <rect x="298" y="396" width="64" height="22" rx="11" fill="#2e9e5b"/>
+</svg>
