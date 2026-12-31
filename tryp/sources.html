@@ -9,7 +9,7 @@
       name="description"
       content="How tryp grades clinical evidence (GRADE / CEBM LOE A-D), cites primary public-health sources, handles cross-checked references, and signs offline data with Ed25519."
     />
-    <link rel="icon" type="image/svg+xml" href="./blotter-icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./ink-icon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -18,14 +18,9 @@
     <header class="site-header">
       <div class="container nav-inner">
         <a href="./index.html" class="brand" aria-label="tryp home">
-          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-            <rect width="40" height="40" rx="10" fill="#13092b" stroke="rgba(255,255,255,0.22)" />
-            <circle cx="20" cy="20" r="11" fill="none" stroke="#e879f9" stroke-width="2" />
-            <circle cx="20" cy="20" r="6" fill="none" stroke="#22d3ee" stroke-width="2" />
-            <circle cx="20" cy="20" r="2.5" fill="#fbbf24" />
-          </svg>
+          <img src="./ink-icon.svg" width="36" height="36" alt="" />
           <span>tryp</span>
-          <span class="brand-badge">v0.9.0</span>
+          <span class="brand-badge">v0.10.0 · in testing</span>
         </a>
         <nav aria-label="Primary navigation">
           <ul class="nav-links">
@@ -41,7 +36,7 @@
 
     <main id="main-content" class="section">
       <article class="prose-container prose-article">
-        <p class="eyebrow">Reference Bundle v2026.12.4 · Updated 14 December 2026</p>
+        <p class="eyebrow">Data bundle 2026.12.8 · Updated 31 December 2026</p>
         <h1>Clinical Evidence, Sources &amp; Bundle Integrity</h1>
         <p class="lead">
           Every substance profile, pairwise interaction, medical complication rule, and emergency
@@ -109,9 +104,11 @@
           WebCrypto with pinned release-key enforcement.
         </p>
         <div class="callout callout-emerald">
-          <strong>Current Bundle Snapshot:</strong> <code>v2026.12.4</code> · 42 substances &amp; Rx
-          profiles · 94 clinical interactions · 11 medical conditions · 26 complication rules · 6
-          emergency quick-cards · 55 countries · 10 languages.
+          <strong>What is in the bundle now:</strong> <code>2026.12.8</code> · 45 substances and 25
+          medicine groups · 166 mix rules · 13 medical conditions · 43 complication rules · 8
+          emergency cards · 55 countries, with naloxone and drug-checking facts for each · 10
+          languages · 10 published warnings. Nothing in it has yet been read by a clinician or a
+          lawyer.
         </div>
 
         <h2>5. Known Limits &amp; Pre-Release Audit Status</h2>

@@ -495,3 +495,36 @@ tr:last-child td {
     transition: none !important;
   }
 }
+
+/* App screenshots */
+.shot-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x mandatory;
+}
+.shot {
+  margin: 0;
+  flex: 0 0 auto;
+  width: 260px;
+  scroll-snap-align: start;
+}
+.shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #0b0916;
+}
+.shot figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+#preview {
+  scroll-margin-top: 5rem;
+}
