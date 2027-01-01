@@ -10,6 +10,13 @@
       content="tryp Privacy Policy: zero accounts, zero analytics, zero ads, exact local storage &amp; AES-256-GCM vault disclosure, GDPR &amp; India DPDP notice."
     />
     <link rel="icon" type="image/svg+xml" href="./ink-icon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tryp" />
+    <meta property="og:title" content="Privacy Policy — tryp" />
+    <meta property="og:description" content="tryp Privacy Policy: zero accounts, zero analytics, zero ads, exact local storage &amp; AES-256-GCM vault disclosure, GDPR &amp; India DPDP notice." />
+    <meta property="og:url" content="https://labs.varunagarwal.com/tryp/privacy.html" />
+    <meta property="og:image" content="https://labs.varunagarwal.com/tryp/social-card.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -20,7 +27,7 @@
         <a href="./index.html" class="brand" aria-label="tryp home">
           <img src="./ink-icon.svg" width="36" height="36" alt="" />
           <span>tryp</span>
-          <span class="brand-badge">v0.10.0 · in testing</span>
+          <span class="brand-badge">v0.11.0 · in testing</span>
         </a>
         <nav aria-label="Primary navigation">
           <ul class="nav-links">
@@ -47,8 +54,9 @@
         <div class="callout callout-amber">
           <strong>Pre-Release Counsel Notice:</strong> This policy reflects the exact behaviour of
           the <code>tryp</code> codebase (<code>v0.10.0</code>). Before public App Store and Google
-          Play launch, replace the bracketed controller/contact fields below and have licensed legal
-          counsel confirm jurisdiction-specific wording (GDPR, India DPDP Act 2023, CCPA/CPRA).
+          Play launch, the publisher's name, address and privacy email must be filled in below, and
+          a lawyer must confirm the wording for each market (GDPR, India's DPDP Act 2023,
+          CCPA/CPRA). No lawyer has read this page.
         </div>
 
         <h2>1. Data Inventory — Exactly What Exists &amp; Where It Lives</h2>
@@ -70,26 +78,32 @@
                 <td>Never</td>
               </tr>
               <tr>
-                <td>Optional Trip Sitter name &amp; phone number (Knowledge Edition)</td>
+                <td>An emergency contact's name and number, if you add one</td>
                 <td><code>PublicPrefs</code> (unencrypted local storage)</td>
                 <td><strong>No</strong> — readable by anyone with unlocked device access</td>
                 <td>Only if you tap Call or Send SMS (opens your phone dialler/SMS app)</td>
               </tr>
               <tr>
-                <td>Temporary <code>trypsyt</code> session entries</td>
+                <td>A session you are tracking without saving it</td>
                 <td>In-memory React RAM only</td>
                 <td>Volatile RAM</td>
                 <td>Never; cleared on app close or Panic Wipe</td>
               </tr>
               <tr>
-                <td>Personal Vault (dose logs, trip plans, journal reports, personal budget, saved Rx) — <em>Native iOS/Android only</em></td>
+                <td>Your journal: sessions, notes, check-ins, what you took in your own words, and any medicines or conditions you record — <em>phone app only</em></td>
                 <td>Local IndexedDB encrypted via hardware Keychain/KeyStore + 12-word BIP-39 key &amp; PIN</td>
                 <td><strong>Yes (AES-256-GCM)</strong></td>
                 <td>Only if you explicitly enable Zero-Knowledge Cloud Backup, and strictly as opaque ciphertext</td>
               </tr>
               <tr>
-                <td>Optional Zero-Knowledge Cloud Backup</td>
-                <td>User-configured Cloudflare Workers + R2/D1 relay</td>
+                <td>Speaking a note instead of typing it</td>
+                <td>Your phone's own speech service turns the sound into text</td>
+                <td>Not applicable: tryp never keeps the audio</td>
+                <td><strong>Possibly.</strong> On Android that service may send the sound to Google to turn it into text. tryp never receives or stores it. Type the note instead if you would rather it didn't</td>
+              </tr>
+              <tr>
+                <td>Optional encrypted backup</td>
+                <td>A server whose address you enter yourself</td>
                 <td><strong>Yes, client-side before upload</strong></td>
                 <td>Only when explicitly triggered by you</td>
               </tr>
@@ -148,23 +162,32 @@
           <li><strong>Zero-Knowledge Limit:</strong> We cannot decrypt, view, recover, or manually delete data locked under your 12-word recovery key.</li>
         </ul>
 
-        <h2>7. App Store &amp; Google Play Privacy Disclosures</h2>
+        <h2>7. What the app stores say</h2>
         <p>
-          For the Knowledge &amp; Rescue Edition (and Native Vault without a tryp-operated relay),
-          <strong>no user data is collected by the developer</strong>. If a tryp-hosted default
-          cloud relay is offered in the future, this section will be updated with the relay
-          operator's legal entity, data processing agreement, server region, and retention window
-          prior to activation.
+          Google Play's Data safety section and Apple's privacy labels have to match this page
+          exactly, so here is the same thing in their words: <strong>no data is collected or shared
+          by the developer</strong>. Nothing is sent to us. The journal is encrypted on your phone
+          before it is stored, and a backup, if you switch one on, goes only to a server you name
+          and holds only bytes nobody can read without your key. You can delete everything from
+          inside the app: Wipe clears the phone, Total Burn clears the phone and the backup. The one
+          thing that may leave your phone without us is dictation, in row five above, and it is
+          declared as such.
+        </p>
+        <p>
+          If tryp ever runs a backup server itself, this page will name the operator, the country
+          the data sits in and how long it is kept, before that server is switched on.
         </p>
 
         <h2>8. Data Controller &amp; Privacy Contact</h2>
         <div class="callout callout-emerald">
           <p style="margin: 0">
-            <strong>Data Controller:</strong> [Insert Legal Entity / Publisher Name]<br />
-            <strong>Registered Address:</strong> [Insert Business Address &amp; Country]<br />
-            <strong>Privacy &amp; Data Inquiries:</strong>
-            <a href="./support.html">See Support &amp; Contact Page</a> (replace with dedicated
-            <code>privacy@yourdomain</code> before store launch).
+            <strong>Who is responsible:</strong> not yet named. tryp has no publisher entity, no
+            registered address and no privacy mailbox, because it has not been released.<br />
+            <strong>Until it is:</strong> questions go through the
+            <a href="./support.html">support page</a>.<br />
+            This page cannot be used as the privacy policy for an app store listing until those
+            three things exist, and saying so here is more honest than a placeholder that looks
+            like an answer.
           </p>
         </div>
       </article>
